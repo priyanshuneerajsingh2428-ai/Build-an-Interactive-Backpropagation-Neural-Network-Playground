@@ -54,7 +54,15 @@ Single-sample mode uses SGD and displays one exact parameter update. Epoch mode 
 
 XOR, 2–4–4–1, tanh hidden layers, sigmoid output, seed 42, BCE, learning rate 0.4, batch size 4. Numerical gradient tests compare every parameter with central finite differences (tolerance 1e-6), using five activations and three losses.
 
+## Test results
+
+- 23 automated tests pass, including central finite-difference checks of every weight and bias across 15 activation/loss combinations and deterministic XOR convergence.
+- Production build passes locally and in GitHub Actions.
+- Desktop and mobile browser smoke tests pass for training, step controls, CSV export and page navigation, with no JavaScript errors or external runtime calls.
+
 ## Deploy
+
+**Live demonstration (available after Pages is enabled):** [https://priyanshuneerajsingh2428-ai.github.io/Build-an-Interactive-Backpropagation-Neural-Network-Playground/](https://priyanshuneerajsingh2428-ai.github.io/Build-an-Interactive-Backpropagation-Neural-Network-Playground/)
 
 The GitHub Actions workflow installs locked dependencies, runs tests, builds the static application and deploys to GitHub Pages. Vite uses this repository's exact project-site base path.
 
