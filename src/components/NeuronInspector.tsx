@@ -1,0 +1,9 @@
+import {useSimulation} from '../store/simulationStore'
+import {forward} from '../engine/forwardPropagation'
+import type {Selection} from '../visualization/NetworkCanvas'
+import {fmt} from './Math'
+import ActivationGraph from '../visualization/ActivationGraph'
+export default function NeuronInspector({selection}:{selection:Selection}){const s=useSimulation(),f=s.trace&&s.phase>=0?s.trace.layers:forward(s.network,s.data[s.sampleIndex]?.x??s.data[0].x).layers;const i=Math.min(Math.max(selection.layer,0),f.length-1),l=f[i],j=Math.min(selection.neuron,l.weights.length-1),k=selection.input
+ if(selection.layer===-1)return <><h3>Input feature {selection.neuron+1}</h3><p>Value: {fmt(f[0].inputs[Math.min(selection.neuron,f[0].inputs.length-1)])}</p></>
+ return <><div className="inspector-head"><h3>Layer {i+1} · neuron {j+1}</h3>{k!==undefined&&<span className="tag">Weight {k+1}</span>}</div><div className="trace-meta"><span>z <b>{fmt(l.weightedSums[j])}</b></span><span>a <b>{fmt(l.activations[j])}</b></span><span>b <b>{fmt(l.biases[j])}</b></span><span>f′ <b>{fmt(l.activationDerivatives[j])}</b></span></div><div className="table-scroll"><table><thead><tr><th>Input</th><th>Weight</th><th>Product</th><th>Gradient</th><th>New weight</th></tr></thead><tbody>{l.weights[j].map((w,m)=><tr key={m} className={m===k?'active-row':''}><td>{fmt(l.inputs[m])}</td><td>{fmt(w)}</td><td>{fmt(w*l.inputs[m])}</td><td>{l.weightGradients[j]?fmt(l.weightGradients[j][m]):'—'}</td><td>{l.updatedWeights[j]?fmt(l.updatedWeights[j][m]):'—'}</td></tr>)}</tbody></table></div><p className="hint">Bias gradient: {l.biasGradients.length?fmt(l.biasGradients[j]):'—'} · updated bias: {l.updatedBiases.length?fmt(l.updatedBiases[j]):'—'}</p><ActivationGraph activation={s.network.layers[i].activation} z={l.weightedSums[j]}/></>
+}

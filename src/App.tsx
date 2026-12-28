@@ -1,0 +1,8 @@
+import {HashRouter,NavLink,Routes,Route,Navigate} from 'react-router-dom'
+import {useState,useEffect} from 'react'
+import Dashboard from './pages/Dashboard'
+import Playground from './pages/Playground'
+import Theory from './pages/Theory'
+import Experiments from './pages/Experiments'
+import SimulationClock from './components/SimulationClock'
+export default function App(){const [theme,setTheme]=useState(()=>localStorage.getItem('bp-theme')??'dark');useEffect(()=>{document.documentElement.dataset.theme=theme;document.documentElement.classList.toggle('dark',theme==='dark');localStorage.setItem('bp-theme',theme)},[theme]);return <HashRouter><SimulationClock/><nav className="topbar"><NavLink to="/" className="brand"><span className="brand-icon">∇</span><span>Backpropagation<span className="brand-accent">.</span><small> NEURAL NETWORK LAB</small></span></NavLink><div className="nav-links"><NavLink to="/" end>Dashboard</NavLink><NavLink to="/playground">Playground</NavLink><NavLink to="/experiments">Experiments</NavLink><NavLink to="/theory">Theory</NavLink></div><button className="theme-button" onClick={()=>setTheme(t=>t==='dark'?'light':'dark')} aria-label="Toggle theme">{theme==='dark'?'☀ Light':'☾ Dark'}</button></nav><Routes><Route path="/" element={<Dashboard/>}/><Route path="/dashboard" element={<Dashboard/>}/><Route path="/playground" element={<Playground/>}/><Route path="/backpropagation" element={<Playground/>}/><Route path="/experiments" element={<Experiments/>}/><Route path="/theory" element={<Theory/>}/><Route path="*" element={<Navigate to="/" replace/>}/></Routes><footer>Backpropagation Lab <span>·</span> All calculations run locally in your browser.</footer></HashRouter>}

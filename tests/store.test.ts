@@ -1,0 +1,3 @@
+import {expect,it} from 'vitest'
+import {useSimulation} from '../src/store/simulationStore'
+it('step-by-step update and replay do not train twice',()=>{const s=useSimulation.getState();s.loadExample();s.nextSample();const t=useSimulation.getState();expect(t.phase).toBe(t.steps.length-1);expect(t.trace!.newLoss).toBeLessThan(t.trace!.loss);const n=JSON.stringify(t.network);t.replayLast();for(let i=0;i<t.steps.length;i++)useSimulation.getState().advance();expect(JSON.stringify(useSimulation.getState().network)).toBe(n);t.reset();expect(useSimulation.getState().network).toEqual(t.initial);expect(useSimulation.getState().history).toEqual([])})
